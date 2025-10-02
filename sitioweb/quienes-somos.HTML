@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiénes somos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #222;
+      padding: 12px 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0 20px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    .usuarios-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .usuario-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .usuario-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .usuario-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #ff9800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 24px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .usuario-card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: #222;
+    }
+
+    .usuario-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .usuario-card .email {
+      color: #ff9800;
+      font-weight: bold;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="busqueda.html">Búsqueda</a></li>
+    </ul>
+  </nav>
+
+  <!-- SECCIÓN QUIÉNES SOMOS -->
+  <h2>Nuestro equipo / Comunidad</h2>
+  <div class="usuarios-container" id="usuariosContainer">
+    <!-- Aquí se cargarán los usuarios -->
+  </div>
+
+  <script>
+    // Cargar usuarios desde localStorage
+    let registros = JSON.parse(localStorage.getItem("usuarios")) || [];
+    const contenedor = document.getElementById("usuariosContainer");
+
+    if (registros.length === 0) {
+      contenedor.innerHTML = "<p style='text-align:center; width:100%; color:#777;'>Aún no hay usuarios registrados.</p>";
+    } else {
+      registros.forEach(usuario => {
+        const inicial = usuario.nombre.charAt(0).toUpperCase();
+        contenedor.innerHTML += `
+          <div class="usuario-card">
+            <div class="usuario-avatar">${inicial}</div>
+            <h3>${usuario.nombre}</h3>
+            <p class="email">${usuario.email}</p>
+            <p>📱 ${usuario.telefono}</p>
+            <p>🎂 ${usuario.fecha}</p>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Búsqueda con Carrito</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #222;
+      padding: 12px 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0 10px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    .busqueda-container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    input[type="text"] {
+      width: 70%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-left: 10px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .producto-encontrado {
+      background: #fff3cd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .producto-encontrado img {
+      width: 180px;
+      border-radius: 8px;
+    }
+
+    .no-encontrado {
+      color: red;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    /* Carrito */
+    #carrito {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      width: 250px;
+    }
+
+    #carrito h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .item-carrito {
+      font-size: 14px;
+      padding: 5px 0;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="busqueda.html">Búsqueda</a></li>
+    </ul>
+  </nav>
+
+  <!-- BUSCADOR -->
+  <h2>Buscar productos</h2>
+  <div class="busqueda-container">
+    <input type="text" id="buscar" placeholder="Escribe el producto que deseas...">
+    <button onclick="buscarProducto()">Buscar</button>
+    <div id="resultado"></div>
+  </div>
+
+  <!-- CARRITO -->
+  <div id="carrito">
+    <h3>🛒 Carrito</h3>
+    <div id="itemsCarrito"></div>
+    <p><b>Total: $<span id="total">0</span></b></p>
+  </div>
+
+  <script>
+    // Productos disponibles con detalles
+    const productos = [
+      { nombre: "camisa casual", precio: 350, img: "img/camisa.jpg" },
+      { nombre: "audífonos bluetooth", precio: 850, img: "img/audifonos.jpg" },
+      { nombre: "zapatos de piel", precio: 1200, img: "img/zapatos.jpg" },
+      { nombre: "reloj deportivo", precio: 950, img: "img/reloj.jpg" },
+      { nombre: "laptop 14", precio: 12500, img: "img/laptop.jpg" },
+      { nombre: "mueble de sala", precio: 4800, img: "img/mueble.jpg" },
+      { nombre: "smartphone 5g", precio: 9500, img: "img/celular.jpg" },
+      { nombre: "mochila casual", precio: 600, img: "img/mochila.jpg" }
+    ];
+
+    // Carrito (se guarda en localStorage)
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    function actualizarCarrito() {
+      const itemsDiv = document.getElementById("itemsCarrito");
+      const totalSpan = document.getElementById("total");
+      itemsDiv.innerHTML = "";
+      let total = 0;
+
+      carrito.forEach((item, index) => {
+        total += item.precio;
+        itemsDiv.innerHTML += `
+          <div class="item-carrito">
+            ${item.nombre} - $${item.precio}
+          </div>
+        `;
+      });
+
+      totalSpan.textContent = total;
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+    }
+
+    function buscarProducto() {
+      const input = document.getElementById("buscar").value.toLowerCase().trim();
+      const resultado = document.getElementById("resultado");
+
+      if (input === "") {
+        resultado.innerHTML = "<p class='no-encontrado'>Por favor ingresa un producto.</p>";
+        return;
+      }
+
+      const producto = productos.find(p => p.nombre === input);
+
+      if (producto) {
+        resultado.innerHTML = `
+          <div class="producto-encontrado">
+            <img src="${producto.img}" alt="${producto.nombre}">
+            <h3>${producto.nombre}</h3>
+            <p>Precio: $${producto.precio}</p>
+            <button onclick="agregarAlCarrito('${producto.nombre}')">Agregar al carrito</button>
+          </div>
+        `;
+      } else {
+        resultado.innerHTML = `
+          <p class="no-encontrado">Lo sentimos, por el momento no lo tenemos en existencia.</p>
+        `;
+      }
+    }
+
+    function agregarAlCarrito(nombre) {
+      const producto = productos.find(p => p.nombre === nombre);
+      carrito.push(producto);
+      actualizarCarrito();
+    }
+
+    // Cargar carrito al inicio
+    actualizarCarrito();
+  </script>
+</body>
+</html>

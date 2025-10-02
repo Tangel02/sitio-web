@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #222;
+      padding: 12px 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0 10px;
+    }
+
+    form {
+      width: 350px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+
+    button:hover:enabled {
+      background: #e68900;
+    }
+
+    .mensaje {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+      color: green;
+    }
+
+    .lista-registros {
+      margin: 30px auto;
+      width: 400px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .lista-registros h3 {
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .registro {
+      border-bottom: 1px solid #ddd;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="busqueda.html">Búsqueda</a></li>
+    </ul>
+  </nav>
+
+  <!-- FORMULARIO -->
+  <h2>Formulario de Registro</h2>
+  <form id="formRegistro">
+    <label>Nombre:
+      <input type="text" id="nombre" required>
+    </label>
+    <label>Email:
+      <input type="email" id="email" required>
+    </label>
+    <label>Contraseña:
+      <input type="password" id="password" required minlength="6">
+    </label>
+    <label>Fecha de nacimiento:
+      <input type="date" id="fecha" required>
+    </label>
+    <label>Teléfono:
+      <input type="tel" id="telefono" required>
+    </label>
+    <label>
+      <input type="checkbox" id="terminos"> Acepto los términos
+    </label>
+    <button type="submit" id="btnRegistro" disabled>Registrarse</button>
+    <p class="mensaje" id="mensaje"></p>
+  </form>
+
+  <!-- LISTA DE REGISTROS -->
+  <div class="lista-registros" id="listaRegistros">
+    <h3>Usuarios registrados</h3>
+    <div id="usuarios"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("formRegistro");
+    const btnRegistro = document.getElementById("btnRegistro");
+    const terminos = document.getElementById("terminos");
+    const mensaje = document.getElementById("mensaje");
+    const usuariosDiv = document.getElementById("usuarios");
+
+    // Habilitar el botón solo si aceptan los términos
+    terminos.addEventListener("change", () => {
+      btnRegistro.disabled = !terminos.checked;
+    });
+
+    // Cargar registros previos desde localStorage
+    let registros = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    function mostrarUsuarios() {
+      usuariosDiv.innerHTML = "";
+      registros.forEach((usuario, index) => {
+        usuariosDiv.innerHTML += `
+          <div class="registro">
+            <b>${usuario.nombre}</b> - ${usuario.email} - ${usuario.telefono}
+          </div>
+        `;
+      });
+    }
+    mostrarUsuarios();
+
+    // Guardar nuevo registro
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nuevoUsuario = {
+        nombre: document.getElementById("nombre").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        fecha: document.getElementById("fecha").value,
+        telefono: document.getElementById("telefono").value
+      };
+
+      registros.push(nuevoUsuario);
+      localStorage.setItem("usuarios", JSON.stringify(registros));
+
+      mensaje.textContent = "✅ Registro exitoso";
+      form.reset();
+      btnRegistro.disabled = true;
+
+      mostrarUsuarios();
+    });
+  </script>
+</body>
+</html>

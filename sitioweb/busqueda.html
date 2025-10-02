@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Búsqueda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #222;
+      padding: 12px 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0 10px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    .busqueda-container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    input[type="text"] {
+      width: 70%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-left: 10px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .producto-encontrado {
+      background: #e0f7fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .no-encontrado {
+      color: red;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="busqueda.html">Búsqueda</a></li>
+    </ul>
+  </nav>
+
+  <!-- BUSCADOR -->
+  <h2>Buscar productos</h2>
+  <div class="busqueda-container">
+    <input type="text" id="buscar" placeholder="Escribe el producto que deseas...">
+    <button onclick="buscarProducto()">Buscar</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    // Productos disponibles en el catálogo
+    const productos = [
+      "camisa casual",
+      "audífonos bluetooth",
+      "zapatos de piel",
+      "reloj deportivo",
+      "laptop 14",
+      "mueble de sala",
+      "smartphone 5g",
+      "mochila casual"
+    ];
+
+    function buscarProducto() {
+      const input = document.getElementById("buscar").value.toLowerCase().trim();
+      const resultado = document.getElementById("resultado");
+
+      if (input === "") {
+        resultado.innerHTML = "<p class='no-encontrado'>Por favor ingresa un producto.</p>";
+        return;
+      }
+
+      if (productos.includes(input)) {
+        resultado.innerHTML = `
+          <div class="producto-encontrado">
+            ✅ Producto encontrado: <strong>${input}</strong>
+          </div>
+        `;
+      } else {
+        resultado.innerHTML = `
+          <p class="no-encontrado">Lo sentimos, por el momento no lo tenemos en existencia.</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
